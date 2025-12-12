@@ -93,7 +93,7 @@ app.post("/calculate-bmi", (req, res) => {
         <html>
         <head>
             <title>BMI Result</title>
-            <link rel="stylesheet" href="/style.css" />
+            <link rel="stylesheet" href="/styles.css" />
         </head>
 
         <body>
