@@ -27,7 +27,7 @@ app.get("/", (req, res) => {
         <html>
         <head>
             <title>BMI Calculator</title>
-            <link rel="stylesheet" href="/style.css" />
+            <link rel="stylesheet" href="/styles.css" />
         </head>
 
         <body>
