@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Result</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Your BMI Result</h2>
+        <p id="result-box" class="result">
+            Loading...
+        </p>
+        <div class="back-button">
+            <a href="/">Calculate Again</a>
+        </div>
+    </div>
+
+    <script>
+        // Get the result data from sessionStorage
+        const resultData = sessionStorage.getItem('bmiResult');
+        if (resultData) {
+            const data = JSON.parse(resultData);
+            const colorMap = {
+                "Underweight": "#0099ff",
+                "Normal weight": "#00ff00",
+                "Overweight": "#ffff00",
+                "Obese": "#ff0000"
+            };
+            
+            document.getElementById('result-box').innerHTML = `
+                BMI: ${data.bmi} <br>
+                Category: ${data.category}
+            `;
+            document.getElementById('result-box').style.background = colorMap[data.category];
+        }
+    </script>
+</body>
+</html>

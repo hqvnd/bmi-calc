@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+
+        <div id="last-result"></div>
+
+        <form id="bmi-form">
+            <label>Weight (kg):</label>
+            <input type="number" name="weight" step="0.1" required />
+
+            <label>Height (meters):</label>
+            <input type="number" name="height" step="0.01" required />
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+    </div>
+
+    <script>
+        // Fetch last BMI from session
+        fetch('/get-last-bmi')
+            .then(res => res.json())
+            .then(data => {
+                if (data.lastBMI) {
+                    document.getElementById('last-result').innerHTML = `
+                        <div class="last">
+                            <p><b>Last BMI:</b> ${data.lastBMI.bmi} (${data.lastBMI.category})</p>
+                        </div>
+                    `;
+                }
+            });
+
+        // Handle form submission
+        document.getElementById('bmi-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch('/calculate-bmi', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams(formData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    // Store result in sessionStorage and redirect
+                    sessionStorage.setItem('bmiResult', JSON.stringify(data));
+                    window.location.href = '/result.html';
+                } else {
+                    const error = await response.json();
+                    alert(error.error || 'Error calculating BMI');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>
